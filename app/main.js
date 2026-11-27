@@ -17,7 +17,14 @@ const state = {
 
 function syncStateFromHash() {
   const qIndex = location.hash.indexOf('?');
-  if (qIndex === -1) return;
+  if (qIndex === -1) {
+    state.query = '';
+    state.category = 'all';
+    state.store = 'all';
+    state.minDiscount = '0';
+    state.sort = 'discount-desc';
+    return;
+  }
   const params = new URLSearchParams(location.hash.slice(qIndex + 1));
   state.query = params.get('q') ?? '';
   state.category = params.get('category') ?? 'all';
